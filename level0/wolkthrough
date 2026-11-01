@@ -1,0 +1,7 @@
+1. Logged in as level0 using SSH / local shell.
+2. Checked files with `ls -l` and found the SUID binary `level0`.
+3. Tested running `./level0` without arguments (resulted in segmentation fault) and with a random argument (resulted in "No !").
+4. Used GDB to disassemble the `main` function and inspected the `atoi` comparison.
+5. Found the comparison value `0x1a7`, which converts to decimal `423`.
+6. Executed `./level0 423` to successfully spawn a shell.
+7. Retrieved the level1 password by running `cat /home/user/level1/.pass`.
