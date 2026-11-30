@@ -1,7 +1,11 @@
-1. Logged in as level0 using SSH / local shell.
-2. Checked files with `ls -l` and found the SUID binary `level0`.
-3. Tested running `./level0` without arguments (resulted in segmentation fault) and with a random argument (resulted in "No !").
-4. Used GDB to disassemble the `main` function and inspected the `atoi` comparison.
-5. Found the comparison value `0x1a7`, which converts to decimal `423`.
-6. Executed `./level0 423` to successfully spawn a shell.
-7. Retrieved the level1 password by running `cat /home/user/level1/.pass`.
+# Walkthrough for level0
+
+1. Logged in as `level0` via SSH.
+2. Ran `ls -l` and found the SUID binary `level0`.
+3. Ran `./level0` with no argument → got a segmentation fault.
+4. Ran `./level0` with a random number → got `"No !"`.
+5. Opened the binary in GDB and looked at the `main` function.
+6. Saw the program uses `atoi` to convert `argv[1]` into a number.
+7. Found a comparison with the value `0x1a7` (= `423` in decimal).
+8. Ran `./level0 423` → got a shell with `level1` rights.
+9. Read the password with `cat /home/user/level1/.pass`.
