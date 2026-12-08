@@ -1,0 +1,19 @@
+# Walkthrough for level7
+
+1. Ran `./level7` → segfault. Ran `./level7 coucou` → segfault. Ran
+   `./level7 coucou coucou` → printed `"~~"`. Confirmed the program expects
+   exactly 2 arguments.
+2. Started GDB with `gdb level7`.
+3. Ran `pdisas main` → found two heap-allocated "tag + pointer" structures
+   (via `malloc`), with `argv[1]` copied via `strcpy()` into the buffer
+   pointed to by the first structure, and `argv[2]` copied via `strcpy()`
+   into the buffer pointed to by the second structure.
+4. Also found in `main`: `fopen("/home/user/level8/.pass", "r")` followed by
+   `fgets()` storing its contents into a global variable, then just
+   `puts("~~")` before returning — the password is read but never printed.
+5. Ran `info function` → found an unused function `m`.
+6. Ran `pdisas m` → calls `time()` then `printf()` with the current time and
+   the same global variable holding the `.pass` file contents.
+7. Concluded the goal: get `m` called instead of the normal flow, to leak
+   the global variable's contents (the `level8` password).
+8. Found the GOT address of `puts` (the last function called in `main`):
